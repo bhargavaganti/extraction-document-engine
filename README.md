@@ -1,20 +1,57 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# Introduction
+The Modular Document Parsing API is designed to extract specific fields from PDF and image documents. It leverages advanced OCR technology to process documents and return structured data. This API is ideal for applications that require automated data extraction from utility bills, invoices, and other structured documents.
 
 # Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+
+## Installation Process
+1. **Clone the Repository**:
+   ```bash
+   git clone https://github.com/yourusername/modular-parsing-api.git
+   cd modular-parsing-api
+   ```
+
+2. **Create a Virtual Environment**:
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+   ```
+
+3. **Install Dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Set Environment Variables**:
+   - Ensure you have a valid `MISTRAL_API_KEY` set in your environment.
+
+## Software Dependencies
+- Python 3.8+
+- FastAPI
+- PyMuPDF
+- Mistral AI
+- Pillow
+
+## API References
+- **POST /parse**: Parse a document and extract specified fields.
+- **GET /health**: Check the health status of the API.
+- **GET /**: Retrieve API information and available endpoints.
 
 # Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+
+## Running the Application
+To start the API server, run:
+```bash
+uvicorn ocr_helper:app --host 0.0.0.0 --port 8000 --reload
+```
+
+## Testing
+Currently, there are no automated tests. Manual testing can be performed using tools like Postman or cURL.
 
 # Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+We welcome contributions from the community. To contribute:
+1. Fork the repository.
+2. Create a new branch for your feature or bugfix.
+3. Submit a pull request with a clear description of your changes.
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+# Deployment Guidelines
+To deploy the application, ensure all environment variables are set and use a production-ready server like Gunicorn with Uvicorn workers.
