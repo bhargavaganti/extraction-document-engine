@@ -1105,4 +1105,10 @@ async def root():
 if __name__ == "__main__":
     import uvicorn
     print("🚀 Starting Generic Document Parsing API...")
-    uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run(
+    app,
+    host="0.0.0.0",
+    port=8000,
+    reload=True,
+    timeout_keep_alive=600  # <- Keep connection alive for 10 minutes
+)

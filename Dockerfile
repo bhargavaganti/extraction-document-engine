@@ -30,4 +30,4 @@ ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
 
 # Command to run the application
-CMD ["uvicorn", "ocr_helper_online:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["uvicorn", "ocr_helper_online:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--timeout-keep-alive", "600"]  # Keep connection alive for 10 minutes
